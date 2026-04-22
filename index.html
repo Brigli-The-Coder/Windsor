@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windsor Boutique — Shkodër</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F0C430;
+    --gold-deep: #C9920A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --white: #F5F5F0;
+    --gray: #888888;
+    --light-gray: #CCCCCC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 72px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(240,196,48,0.15);
+    transition: background 0.3s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.97); }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    transform: rotate(180deg);
+    position: relative;
+  }
+  .nav-logo .logo-icon::after {
+    content: 'W';
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -50%) rotate(180deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; color: var(--black);
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 3px;
+    color: var(--white);
+  }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links {
+    display: flex; align-items: center; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--light-gray);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 500; transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black) !important;
+    padding: 8px 20px; font-weight: 600 !important;
+    letter-spacing: 1px !important;
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: var(--white); transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; inset: 72px 0 0 0;
+    background: rgba(10,10,10,0.97);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem; z-index: 999;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none; color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 4px;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #three-canvas {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.6) 60%, rgba(10,10,10,1) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 1.5rem;
+    animation: heroFadeIn 1.2s ease forwards;
+  }
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 140px);
+    line-height: 0.9; letter-spacing: 6px;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--light-gray); letter-spacing: 3px;
+    font-weight: 300; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 14px 36px; text-decoration: none;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 700; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-deep); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 14px 36px; text-decoration: none;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 600; border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-hint span {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 100px 2rem; }
+  .section-tag {
+    font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 6vw, 72px);
+    letter-spacing: 3px; line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+  .section-line {
+    width: 60px; height: 2px;
+    background: var(--gold); margin-bottom: 2rem;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--gold); padding: 14px 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 0;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; letter-spacing: 4px; color: var(--black);
+    padding: 0 3rem;
+  }
+  .marquee-dot { color: rgba(0,0,0,0.3); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── STORE PHOTO SECTION ─── */
+  #store {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    padding: 100px 2rem;
+  }
+  .store-img-wrap {
+    position: relative;
+  }
+  .store-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: -12px;
+    width: 60%; height: 60%;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    z-index: 1; pointer-events: none;
+  }
+  .store-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 60%; height: 60%;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    z-index: 1; pointer-events: none;
+  }
+  .store-img-wrap img {
+    width: 100%; display: block;
+    filter: brightness(0.9) contrast(1.05);
+  }
+  .store-text .section-title { margin-bottom: 0.6rem; }
+  .store-text p {
+    font-size: 14px; line-height: 1.9;
+    color: var(--gray); margin-bottom: 1rem;
+    font-weight: 300;
+  }
+  .store-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .stat-card {
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* ─── COLLECTIONS ─── */
+  #collections { background: var(--dark); }
+  .coll-header {
+    max-width: 1200px; margin: 0 auto 3rem;
+  }
+  .coll-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+  .coll-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; cursor: pointer;
+  }
+  .coll-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease, filter 0.5s;
+    filter: brightness(0.8) grayscale(0.2);
+  }
+  .coll-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.7) grayscale(0);
+  }
+  .coll-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.5rem;
+    transition: background 0.4s;
+  }
+  .coll-card:hover .coll-card-overlay {
+    background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.2) 100%);
+  }
+  .coll-tag {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .coll-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--white); line-height: 1.2;
+  }
+  .coll-card:hover .coll-view {
+    opacity: 1; transform: translateY(0);
+  }
+  .coll-view {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-top: 8px;
+    opacity: 0; transform: translateY(8px);
+    transition: all 0.3s;
+  }
+
+  /* ─── WHY US ─── */
+  #why { max-width: 1200px; margin: 0 auto; padding: 100px 2rem; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .why-card {
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+    background: var(--dark2);
+  }
+  .why-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+  }
+  .why-icon {
+    width: 48px; height: 48px; margin-bottom: 1.2rem;
+    color: var(--gold);
+  }
+  .why-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; letter-spacing: 2px;
+    color: var(--white); margin-bottom: 0.7rem;
+  }
+  .why-card p {
+    font-size: 13px; line-height: 1.8;
+    color: var(--gray); font-weight: 300;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--dark2); }
+  .contact-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+  }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: rgba(240,196,48,0.1);
+    border: 1px solid rgba(240,196,48,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+  .contact-detail-icon svg { width: 16px; height: 16px; }
+  .contact-detail-text p:first-child {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .contact-detail-text p:last-child {
+    font-size: 14px; color: var(--light-gray); font-weight: 300;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: var(--gray);
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--gold);
+  }
+  .contact-form button {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 14px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; font-weight: 700;
+    cursor: pointer; transition: background 0.3s;
+    align-self: flex-start;
+  }
+  .contact-form button:hover { background: var(--gold-deep); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 5px;
+    margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-links {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 2rem; list-style: none; margin-bottom: 2rem;
+  }
+  .footer-links a {
+    text-decoration: none; color: var(--gray);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 11px; color: rgba(136,136,136,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #store { grid-template-columns: 1fr; gap: 2rem; }
+    .coll-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 540px) {
+    .coll-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1.2rem; }
+    section { padding: 70px 1.2rem; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .store-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon"></div>
+    <span class="nav-logo-text">WIND<span>SOR</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#store">Rreth Nesh</a></li>
+    <li><a href="#collections">Koleksionet</a></li>
+    <li><a href="#why">Pse Ne</a></li>
+    <li><a href="#contact" class="nav-cta">Na Kontaktoni</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#store" class="mobile-link">Rreth Nesh</a>
+  <a href="#collections" class="mobile-link">Koleksionet</a>
+  <a href="#why" class="mobile-link">Pse Ne</a>
+  <a href="#contact" class="mobile-link">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Shkodër · Albania · Est. 2021</span>
+    <h1 class="hero-title">WIND<span class="accent">SOR</span><br>BOUTIQUE</h1>
+    <p class="hero-sub">Elegancë. Stil. Pasion.</p>
+    <div class="hero-btns">
+      <a href="#collections" class="btn-primary">Shiko Koleksionet</a>
+      <a href="#contact" class="btn-secondary">Na Gjej</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Zbrit</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>WINDSOR BOUTIQUE <span class="marquee-dot">✦</span></span>
+    <span>KOLEKSION I RI <span class="marquee-dot">✦</span></span>
+    <span>SHKODËR, ALBANIA <span class="marquee-dot">✦</span></span>
+    <span>ELEGANCË MODERNE <span class="marquee-dot">✦</span></span>
+    <span>FASHION & STYLE <span class="marquee-dot">✦</span></span>
+    <span>WINDSOR BOUTIQUE <span class="marquee-dot">✦</span></span>
+    <span>KOLEKSION I RI <span class="marquee-dot">✦</span></span>
+    <span>SHKODËR, ALBANIA <span class="marquee-dot">✦</span></span>
+    <span>ELEGANCË MODERNE <span class="marquee-dot">✦</span></span>
+    <span>FASHION & STYLE <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- STORE / ABOUT -->
+<div id="store">
+  <div class="store-img-wrap reveal">
+    <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=700&auto=format&fit=crop&q=80" alt="Windsor Boutique Store">
+  </div>
+  <div class="store-text reveal">
+    <p class="section-tag">Historia Jonë</p>
+    <h2 class="section-title">DYQANI I STILIT NË ZEMRËN E SHKODRËS</h2>
+    <div class="section-line"></div>
+    <p>Windsor Boutique është destinacioni kryesor i modës në Shkodër. Me një zgjedhje të kujdesshme të koleksioneve më të mira europiane dhe lokale, ne sjellim elegancën dhe stilin direkt tek ju.</p>
+    <p>Ndodhur në Parruce Nd. 7 H. 2, ne ofrojmë një eksperiencë unike blerjeje ku çdo detaj ka rëndësi — nga prezantimi i rrobave deri tek shërbimi personal i secilit klient.</p>
+    <div class="store-stats">
+      <div class="stat-card">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Produkte Unike</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Vjet Eksperiencë</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1K+</div>
+        <div class="stat-label">Klientë të Kënaqur</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Brande Ndërkomb.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="coll-header reveal">
+    <p class="section-tag">Koleksionet Tona</p>
+    <h2 class="section-title">ZGJIDH STILIN TËND</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="coll-grid">
+    <div class="coll-card reveal">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format&fit=crop&q=80" alt="Women Collection" loading="lazy">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Koleksioni 2025</span>
+        <h3 class="coll-name">Veshje për Femra</h3>
+        <span class="coll-view">Shiko Më Shumë →</span>
+      </div>
+    </div>
+    <div class="coll-card reveal">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80" alt="Men Collection" loading="lazy">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Koleksioni 2025</span>
+        <h3 class="coll-name">Veshje për Meshkuj</h3>
+        <span class="coll-view">Shiko Më Shumë →</span>
+      </div>
+    </div>
+    <div class="coll-card reveal">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop&q=80" alt="Accessories" loading="lazy">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Aksesore & Çanta</span>
+        <h3 class="coll-name">Detajet Bëjnë Ndryshimin</h3>
+        <span class="coll-view">Shiko Më Shumë →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="reveal">
+      <p class="section-tag">Pse Windsor</p>
+      <h2 class="section-title">ÇFARË NA BËN TË VEÇANTË</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 4l5.5 10.5L42 16.5l-9 9 2 13L24 33l-11 5.5 2-13-9-9 12.5-2z"/>
+        </svg>
+        <h3>CILËSI PREMIUM</h3>
+        <p>Çdo produkt kalon nëpër filtrime të rrepta të cilësisë. Vetëm materialet dhe brendet më të mira arrijnë në dyqanin tonë.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="20" r="8"/><path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16"/>
+        </svg>
+        <h3>SHËRBIM PERSONAL</h3>
+        <p>Stafi ynë i kualifikuar ju ndihmon të gjeni stilin e duhur për çdo rast dhe situatë.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 24h36M24 6l18 18-18 18"/>
+        </svg>
+        <h3>TRENDET MË TË REJA</h3>
+        <p>Koleksionet tona ripërtërihen rregullisht me tendencat e fundit nga pasarelatë europiane.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 20c0-6.627 5.373-12 12-12s12 5.373 12 12c0 8-12 20-12 20S12 28 12 20z"/><circle cx="24" cy="20" r="4"/>
+        </svg>
+        <h3>LOKACION IDEAL</h3>
+        <p>Ndodhemi në qendër të Shkodrës, lehtësisht i aksesueshëm për të gjithë klientët tanë.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <p class="section-tag">Na Kontaktoni</p>
+      <h2>NA GJEJ</h2>
+      <div class="section-line"></div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Adresa</p>
+          <p>Parruce Nd. 7 H. 2, Shkodër 4001, Albania</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3-8.57A2 2 0 0 1 3 1.26h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15.92z"/>
+          </svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Telefon</p>
+          <p>+355 69 XXX XXXX</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Orari</p>
+          <p>E Hënë – E Shtunë: 09:00 – 20:00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <input type="text" placeholder="Emri Juaj" required>
+        <input type="tel" placeholder="Numri i Telefonit">
+        <input type="email" placeholder="Email (opsional)">
+        <textarea rows="4" placeholder="Mesazhi juaj..."></textarea>
+        <button type="submit">Dërgo Mesazhin →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WIND<span>SOR</span> BOUTIQUE</div>
+  <ul class="footer-links">
+    <li><a href="#store">Rreth Nesh</a></li>
+    <li><a href="#collections">Koleksionet</a></li>
+    <li><a href="#why">Pse Ne</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Windsor Boutique · Shkodër, Albania · All Rights Reserved</p>
+</footer>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ─── THREE.JS 3D HERO CANVAS ───
+(function(){
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 30;
+
+  // Gold particles
+  const particleCount = 1800;
+  const positions = new Float32Array(particleCount * 3);
+  const scales = new Float32Array(particleCount);
+
+  for (let i = 0; i < particleCount; i++) {
+    const i3 = i * 3;
+    positions[i3]     = (Math.random() - 0.5) * 120;
+    positions[i3 + 1] = (Math.random() - 0.5) * 80;
+    positions[i3 + 2] = (Math.random() - 0.5) * 60;
+    scales[i] = Math.random();
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('aScale', new THREE.BufferAttribute(scales, 1));
+
+  const mat = new THREE.PointsMaterial({
+    color: 0xF0C430,
+    size: 0.2,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.6,
+  });
+
+  const particles = new THREE.Points(geo, mat);
+  scene.add(particles);
+
+  // Floating W geometry - diamond shapes
+  const diamonds = [];
+  for (let i = 0; i < 6; i++) {
+    const dGeo = new THREE.OctahedronGeometry(0.6 + Math.random() * 0.8, 0);
+    const dMat = new THREE.MeshBasicMaterial({
+      color: 0xF0C430,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.15 + Math.random() * 0.2
+    });
+    const mesh = new THREE.Mesh(dGeo, dMat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 40,
+      (Math.random() - 0.5) * 25,
+      (Math.random() - 0.5) * 20
+    );
+    mesh.userData = {
+      rotSpeedX: (Math.random() - 0.5) * 0.008,
+      rotSpeedY: (Math.random() - 0.5) * 0.012,
+      floatSpeed: Math.random() * 0.002 + 0.001,
+      floatOffset: Math.random() * Math.PI * 2
+    };
+    scene.add(mesh);
+    diamonds.push(mesh);
+  }
+
+  // Mouse parallax
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.006;
+
+    particles.rotation.y = t * 0.04;
+    particles.rotation.x = t * 0.02;
+
+    camera.position.x += (mouseX * 2 - camera.position.x) * 0.04;
+    camera.position.y += (-mouseY * 1.5 - camera.position.y) * 0.04;
+
+    diamonds.forEach(d => {
+      d.rotation.x += d.userData.rotSpeedX;
+      d.rotation.y += d.userData.rotSpeedY;
+      d.position.y += Math.sin(t + d.userData.floatOffset) * d.userData.floatSpeed;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ─── HAMBURGER MENU ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(l => {
+  l.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ─── REVEAL ON SCROLL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── FORM HANDLER ───
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'U Dërgua! ✓';
+  btn.style.background = '#2ecc71';
+  setTimeout(() => {
+    btn.textContent = 'Dërgo Mesazhin →';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+</script>
+</body>
+  </html>
